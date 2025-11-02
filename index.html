@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>$BLUEBALLS — Hold Through the Pain</title>
+  <meta name="description" content="$BLUEBALLS — You hold through pain, resist the urge to sell, and wait for the big release (the pump)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#ffffff;
+      --ink:#0a0a0a;
+      --blue:#4aa7ff;
+      --blue2:#2a8af5;
+      --blue3:#1e6fcf;
+      --card:#f7fbff;
+      --accent:#ff6b9d;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;scroll-behavior:smooth}
+    body{
+      margin:0;background:linear-gradient(135deg, #ffffff 0%, #e8f4ff 100%);color:var(--ink);
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,Helvetica,sans-serif;
+      display:flex;flex-direction:column;min-height:100vh;
+      cursor:default;
+      position:relative;
+      overflow-x:hidden;
+    }
+
+    /* Animated background elements */
+    .bg-shapes{
+      position:fixed;
+      top:0;left:0;right:0;bottom:0;
+      pointer-events:none;
+      z-index:0;
+      opacity:0.4;
+    }
+    .shape{
+      position:absolute;
+      border-radius:50%;
+      background:var(--blue);
+      opacity:0.15;
+      animation:float 20s infinite ease-in-out;
+    }
+    .shape:nth-child(1){width:300px;height:300px;top:10%;left:5%;animation-delay:0s}
+    .shape:nth-child(2){width:200px;height:200px;top:60%;right:10%;animation-delay:3s}
+    .shape:nth-child(3){width:150px;height:150px;bottom:15%;left:15%;animation-delay:6s}
+    @keyframes float{
+      0%,100%{transform:translate(0,0) rotate(0deg)}
+      33%{transform:translate(30px,-30px) rotate(120deg)}
+      66%{transform:translate(-20px,20px) rotate(240deg)}
+    }
+
+    .wrap{max-width:1100px;margin:0 auto;padding:20px;position:relative;z-index:1}
+    
+    /* Enhanced ticker */
+    .ticker{
+      position:sticky;top:0;z-index:10;
+      background:linear-gradient(90deg, var(--blue2) 0%, var(--blue) 50%, var(--blue2) 100%);
+      color:#fff;border-bottom:4px solid #000;
+      box-shadow:0 4px 12px rgba(0,0,0,0.15);
+    }
+    .ticker .marq{white-space:nowrap;overflow:hidden;display:block;font-weight:800;padding:10px 0;font-size:16px}
+    .ticker .marq span{display:inline-block;padding-left:100%;animation:scroll 20s linear infinite}
+    @keyframes scroll{to{transform:translateX(-100%)}}
+
+    .center{display:grid;place-items:center;text-align:center}
+
+    /* Enhanced logo */
+    .logo-container{
+      position:relative;
+      margin:20px 0;
+    }
+    .logo{
+      width:280px;max-width:70vw;image-rendering:auto;
+      filter:drop-shadow(0 15px 25px rgba(42,138,245,0.3));
+      animation:wobble 3s ease-in-out infinite;
+      transition:transform 0.3s ease;
+    }
+    .logo:hover{
+      transform:scale(1.05) rotate(2deg);
+    }
+    @keyframes wobble{
+      0%,100%{transform:rotate(-1.5deg) scale(1)}
+      50%{transform:rotate(1.5deg) scale(1.03)}
+    }
+
+    /* Enhanced title */
+    .title{
+      font-family:"Comic Neue", system-ui, sans-serif;
+      font-size:clamp(48px, 8vw, 80px);
+      line-height:.95;
+      margin:15px 0 12px;
+      font-weight:700;
+      background:linear-gradient(135deg, var(--blue) 0%, var(--blue3) 100%);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+      text-shadow:4px 4px 0 rgba(0,0,0,0.1);
+      letter-spacing:1px;
+      animation:titlePulse 4s ease-in-out infinite;
+    }
+    @keyframes titlePulse{
+      0%,100%{transform:scale(1)}
+      50%{transform:scale(1.02)}
+    }
+    
+    .tag{
+      font-size:20px;
+      margin:0 0 20px;
+      line-height:1.5;
+      max-width:600px;
+    }
+
+    /* Enhanced buttons */
+    .btnRow{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+      justify-content:center;
+      margin:25px 0;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      background:#fff;
+      border:3px solid #000;
+      border-radius:16px;
+      padding:16px 24px;
+      font-weight:800;
+      font-size:16px;
+      text-decoration:none;
+      color:#000;
+      box-shadow:5px 5px 0 #000;
+      transition:all .1s ease;
+      position:relative;
+    }
+    .btn.primary{
+      background:linear-gradient(135deg, var(--blue) 0%, var(--blue2) 100%);
+      color:#fff;
+    }
+    .btn.secondary{
+      background:linear-gradient(135deg, #ff6b9d 0%, #ff4757 100%);
+      color:#fff;
+    }
+    .btn:hover{
+      transform:translate(-3px,-3px);
+      box-shadow:8px 8px 0 #000;
+    }
+    .btn:active{
+      transform:translate(0,0);
+      box-shadow:3px 3px 0 #000;
+    }
+
+    /* Contract address */
+    .ca{
+      display:inline-flex;
+      align-items:center;
+      gap:12px;
+      background:linear-gradient(135deg, #eaf4ff 0%, #d4ebff 100%);
+      border:3px solid #000;
+      border-radius:16px;
+      padding:14px 16px;
+      font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      box-shadow:3px 3px 0 rgba(0,0,0,0.1);
+      margin:20px 0;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+    .ca code{
+      font-size:14px;
+      word-break:break-all;
+      max-width:400px;
+    }
+    .copy{
+      border:3px solid #000;
+      background:#fff;
+      border-radius:12px;
+      padding:8px 16px;
+      font-weight:800;
+      cursor:pointer;
+      transition:all 0.1s ease;
+    }
+    .copy:hover{
+      background:var(--blue);
+      color:#fff;
+      transform:scale(1.05);
+    }
+    .copy:active{
+      transform:scale(0.95);
+    }
+
+/* Info bubbles */
+    .list{
+      display:grid;
+      gap:14px;
+      max-width:800px;
+      margin:30px auto;
+    }
+    .bubble{
+      background:linear-gradient(135deg, #fff 0%, var(--card) 100%);
+      border:3px solid #000;
+      border-radius:20px;
+      padding:20px 24px;
+      box-shadow:3px 3px 0 #000;
+      transition:all 0.2s ease;
+      font-size:16px;
+      line-height:1.6;
+    }
+    .bubble:hover{
+      transform:translateX(5px);
+      box-shadow:5px 5px 0 #000;
+    }
+    .bubble strong{
+      color:var(--blue2);
+      font-size:18px;
+    }
+
+    /* Social links */
+    .social{
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      margin:30px 0;
+      flex-wrap:wrap;
+    }
+    .social-btn{
+      width:50px;
+      height:50px;
+      border:3px solid #000;
+      border-radius:50%;
+      background:#fff;
+      display:grid;
+      place-items:center;
+      text-decoration:none;
+      font-size:24px;
+      box-shadow:3px 3px 0 #000;
+      transition:all 0.1s ease;
+    }
+    .social-btn:hover{
+      transform:translateY(-3px);
+      box-shadow:4px 6px 0 #000;
+      background:var(--blue);
+    }
+
+    /* Footer */
+    footer{margin-top:auto;position:relative;z-index:1}
+    .foot{
+      border-top:4px solid #000;
+      background:linear-gradient(135deg, #f1f8ff 0%, #e3f2ff 100%);
+      padding:20px 0;
+    }
+    .foot .wrap{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    /* Responsive */
+    @media(max-width:768px){
+      .title{font-size:48px}
+      .btn{padding:14px 20px;font-size:14px}
+      .ca{flex-direction:column;text-align:center}
+      .ca code{font-size:12px;max-width:280px}
+      .stats{grid-template-columns:1fr}
+    }
+
+    /* Add some fun animations */
+    @keyframes fadeInUp{
+      from{opacity:0;transform:translateY(30px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+    .fade-in{
+      animation:fadeInUp 0.6s ease-out forwards;
+    }
+    .fade-in:nth-child(1){animation-delay:0.1s}
+    .fade-in:nth-child(2){animation-delay:0.2s}
+    .fade-in:nth-child(3){animation-delay:0.3s}
+    .fade-in:nth-child(4){animation-delay:0.4s}
+  </style>
+</head>
+<body>
+  <!-- Animated background -->
+  <div class="bg-shapes">
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+  </div>
+
+  <!-- Top ticker -->
+  <div class="ticker">
+    <div class="wrap">
+      <div class="marq">
+        <span>💎 HOLD • 🚀 DON'T SELL • ⏰ WAIT FOR THE BIG RELEASE • 💪 HODL • 💙 $BLUEBALLS • 💎 HOLD • 🚀 DON'T SELL • ⏰ WAIT FOR THE BIG RELEASE • 💪 HODL •</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="center" style="padding:40px 0 20px">
+      <!-- Logo -->
+      <div class="logo-container fade-in">
+        <img class="logo" src="blueballs.png" alt="$BLUEBALLS logo" />
+      </div>
+      
+      <h1 class="title fade-in">$BLUEBALLS</h1>
+      <p class="tag fade-in"><strong>You hold through pain, resist the urge to sell, and wait for the big release (the pump). 💎🚀</strong></p>
+
+      <!-- Action buttons -->
+      <div class="btnRow fade-in">
+        <a class="btn primary" href="https://pump.fun/coin/AWyAgeyAqCtL8uS5vaTWWbu2wn9yL4hXGt8EExqbpump" target="_blank" rel="noopener">
+          🚀 Buy on PumpFun
+        </a>
+        <a class="btn" href="https://dexscreener.com/solana/5dguzpxfszqupt1vu6wxyjvac1ssbhp4ekfuq7fq8krs" target="_blank" rel="noopener">
+          📊 View Chart
+        </a>
+        <a class="btn secondary" href="https://x.com/i/communities/1984991926244848067" target="_blank" rel="noopener">
+          🐦 Join X Community
+        </a>
+      </div>
+
+      <!-- Contract Address -->
+      <div class="ca fade-in">
+        <strong>CONTRACT:</strong>
+        <code id="ca">AWyAgeyAqCtL8uS5vaTWWbu2wn9yL4hXGt8EExqbpump</code>
+        <button class="copy" id="copy">📋 Copy</button>
+      </div>
+
+<!-- Info section -->
+      <div class="list">
+        <div class="bubble fade-in">
+          🧘 <strong>Discipline:</strong> Resist the urge to sell. Pressure builds, conviction wins. True diamond hands are forged through pain.
+        </div>
+        <div class="bubble fade-in">
+          📘 <strong>The Narrative:</strong> Blueballs is the ultimate pressure meme — you feel the urge but don't release. It's the same feeling as holding through red candles until the explosive blow-off pump arrives.
+        </div>
+        <div class="bubble fade-in">
+          🧠 <strong>Philosophy:</strong> In crypto, blueballs means holding through the discomfort, resisting FOMO sells, and waiting for that euphoric release when the chart finally moons. Pain = Gain.
+        </div>
+        <div class="bubble fade-in">
+          🎯 <strong>The Play:</strong> Built for the holders who understand delayed gratification. No paper hands allowed. The longer you hold, the bigger the release.
+        </div>
+      </div>
+
+      <!-- Social Links -->
+      <div class="social">
+        <a class="social-btn" href="https://x.com/i/communities/1984991926244848067" target="_blank" rel="noopener" title="X Community">𝕏</a>
+        <a class="social-btn social-img" href="https://pump.fun/coin/AWyAgeyAqCtL8uS5vaTWWbu2wn9yL4hXGt8EExqbpump" target="_blank" rel="noopener" title="PumpFun">
+          <img src="pump.png" alt="PumpFun" style="width:30px;height:30px;object-fit:contain">
+        </a>
+        <a class="social-btn social-img" href="https://dexscreener.com/solana/5dguzpxfszqupt1vu6wxyjvac1ssbhp4ekfuq7fq8krs" target="_blank" rel="noopener" title="Dexscreener">
+          <img src="dex.png" alt="Dexscreener" style="width:30px;height:30px;object-fit:contain">
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <small>© 2025 $BLUEBALLS • Hold Through The Pain • This is a memecoin with no intrinsic value or expectation of financial return</small>
+    </div>
+  </footer>
+
+  <script>
+    // Copy CA functionality
+    document.getElementById('copy').addEventListener('click', async () => {
+      const ca = document.getElementById('ca').textContent.trim();
+      const btn = document.getElementById('copy');
+      try {
+        await navigator.clipboard.writeText(ca);
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '✅ Copied!';
+        btn.style.background = '#4aa7ff';
+        btn.style.color = '#fff';
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+          btn.style.background = '#fff';
+          btn.style.color = '#000';
+        }, 1500);
+      } catch(e) {
+        alert('Contract address: ' + ca);
+      }
+    });
+
+    // Add fade-in animation on scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(30px)';
+      el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+      observer.observe(el);
+    });
+
+    // Easter egg: click logo multiple times
+    let clickCount = 0;
+    document.querySelector('.logo')?.addEventListener('click', () => {
+      clickCount++;
+      if (clickCount === 5) {
+        alert('💎 TRUE DIAMOND HANDS DETECTED! 💎');
+        clickCount = 0;
+      }
+    });
+  </script>
+</body>
+</html>
